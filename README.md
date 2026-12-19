@@ -7,26 +7,39 @@ the **best-ranked verified candidate**, with its model provider, sandbox and evi
 
 ```
  bug ─► reproduce in    ┬─► agent 1 boundary   (Nosana) ─► sandbox ─► tests ─► integrity ─► regression ─┐
-        a sandbox       ├─► agent 2 race       (Qwen)   ─► sandbox ─► …                                  ├─► rank ─► report
+        a sandbox       ├─► agent 2 race       (Nosana) ─► sandbox ─► …                                  ├─► rank ─► report
                         ├─► agent 3 type/null  (Nosana) ─► sandbox ─► …                                  │   + delete all
-                        └─► agent 4 logic      (Qwen)   ─► sandbox ─► …                                  ┘     sandboxes
+                        └─► agent 4 logic      (Nosana) ─► sandbox ─► …                                  ┘     sandboxes
 ```
 
 | Service | What it does here |
 |---|---|
 | **Daytona** | Runs all repository and model-written code: baseline reproduction, patches, tests |
-| **Qwen Cloud** | Agents 2 and 4, the LLM edge cases and the fix report |
-| **Nosana** | GPU-hosted inference for agents 1 and 3, through your deployment's OpenAI-compatible endpoint |
+| **Nosana** | GPU-hosted inference for all four agents, the LLM edge cases and the fix report: an open-weight Qwen coder model served with vLLM |
+| **Qwen Cloud** | Supported and set up in the code, **not used at the moment** (see below) |
+
+## Current status (2026-12-19)
+
+- **Daytona and Nosana work live.** The bug is reproduced, patches are written by the model on Nosana and tested in network-blocked
+  Daytona sandboxes, and every sandbox is deleted afterwards.
+- **Finding a fix is not guaranteed.** With the small `Qwen2.5-Coder-7B-Instruct`, one of three full live runs ended with a verified
+  patch. In the other two the app correctly reported that no patch passed. A larger model is being set up and has not been measured yet.
+- **Qwen Cloud has not produced a patch yet.** Our key lists the models, but requests return "Access to model denied" until Model
+  Studio is activated for the account. The code's default routing gives agents 2 and 4 to Qwen Cloud once it is available.
+- **The canned preset is repeatable:** prepared patches, real Daytona sandboxes, and labels that say so on every card.
 
 ## Quickstart
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env              # then fill in DAYTONA_API_KEY and the QWEN_* values (NOSANA_* is optional)
+cp .env.example .env              # then fill in DAYTONA_API_KEY and the NOSANA_* and/or QWEN_* values
 python create_snapshot.py         # once: builds the sandbox image; then set DAYTONA_SNAPSHOT in .env
 python preflight.py               # checks every service with the code the agents use
 streamlit run app.py
 ```
+
+To run everything on Nosana, as we do now, set `AGENT_ROUTING=nosana,nosana,nosana,nosana`, `ADVERSARIAL_PROVIDER=nosana` and
+`REPORT_PROVIDER=nosana` in `.env`. On Windows, `start_demo.bat` installs the packages if needed and starts the app.
 
 | Preset in the app | Patches | Sandboxes | Command-line equivalent |
 |---|---|---|---|
@@ -71,7 +84,8 @@ Agent 4 is the point of the demo: *it passes your test suite, and it's still wro
 
 ## Routing and provider failures
 
-`AGENT_ROUTING=nosana,qwen,nosana,qwen` sets the provider for boundary, race, type/null and logic. If a provider fails, its
+`AGENT_ROUTING` sets the provider for boundary, race, type/null and logic, in that order. The default is
+`nosana,qwen,nosana,qwen`; we currently run all four on Nosana. If a provider fails, its
 card says "provider failed: …" and the other agents carry on. With `FALLBACK_PROVIDER=qwen` that agent re-runs on Qwen,
 labelled as a fallback; an answer is never credited to the provider that failed. `QWEN_EXTRA_BODY` and `NOSANA_EXTRA_BODY`
 take JSON for server-specific switches. Anthropic and OpenAI also work (`LLM_PROVIDER`).
