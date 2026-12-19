@@ -1,0 +1,10 @@
+daytona-sdk==0.242.*
+anthropic>=2.0
+openai>=1.50
+pydantic>=2.7
+streamlit>=1.40
+pytest>=8.0
+python-dotenv>=1.0
+pathspec>=0.12
+scipy>=1.11
+matplotlib>=3.8

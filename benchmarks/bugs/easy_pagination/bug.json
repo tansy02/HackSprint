@@ -1,0 +1,7 @@
+{
+  "id": "easy_pagination",
+  "title": "Last partial page is unreachable",
+  "description": "count_pages() floors instead of rounding up. Control bug: every strategy should solve it.",
+  "test_cmd": "{python} -m pytest -q -p no:cacheprovider tests",
+  "true_category": "Boundary condition"
+}

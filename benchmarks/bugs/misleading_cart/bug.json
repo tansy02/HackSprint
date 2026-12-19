@@ -1,0 +1,7 @@
+{
+  "id": "misleading_cart",
+  "title": "Cart totals are off by a cent",
+  "description": "Looks like float rounding; really a mutable default argument leaking lines between carts.",
+  "test_cmd": "{python} -m pytest -q -p no:cacheprovider tests",
+  "true_category": "Race condition / shared state mutation"
+}

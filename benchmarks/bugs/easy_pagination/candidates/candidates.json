@@ -1,0 +1,9 @@
+{
+  "targets": {
+    "correct.py": "catalog/pagination.py",
+    "wrong_extra_page.py": "catalog/pagination.py",
+    "wrong_coerce.py": "catalog/pagination.py",
+    "wrong_snapshot.py": "catalog/pagination.py"
+  },
+  "weights": {"correct.py": 8, "wrong_extra_page.py": 2, "wrong_coerce.py": 1, "wrong_snapshot.py": 1}
+}

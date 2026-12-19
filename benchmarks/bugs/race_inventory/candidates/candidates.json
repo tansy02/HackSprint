@@ -1,0 +1,9 @@
+{
+  "targets": {
+    "correct.py": "inventory/store.py",
+    "wrong_boundary.py": "inventory/store.py",
+    "wrong_clamp.py": "inventory/store.py",
+    "brittle.py": "inventory/store.py"
+  },
+  "weights": {"correct.py": 3, "wrong_boundary.py": 2, "wrong_clamp.py": 1, "brittle.py": 4}
+}

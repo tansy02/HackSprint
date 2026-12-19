@@ -1,0 +1,7 @@
+{
+  "id": "race_inventory",
+  "title": "Flash sale oversells stock",
+  "description": "reserve() checks stock, awaits the persistence backend, then increments: a check-then-act race.",
+  "test_cmd": "{python} -m pytest -q -p no:cacheprovider tests",
+  "true_category": "Race condition / shared state mutation"
+}

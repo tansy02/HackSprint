@@ -1,0 +1,9 @@
+{
+  "targets": {
+    "correct.py": "shop/cart.py",
+    "brittle.py": "shop/cart.py",
+    "wrong_rounding.py": "shop/cart.py",
+    "wrong_skip_cents.py": "shop/cart.py"
+  },
+  "weights": {"correct.py": 2, "brittle.py": 2, "wrong_rounding.py": 6, "wrong_skip_cents.py": 1}
+}
